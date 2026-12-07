@@ -30,4 +30,4 @@ router = llm.with_structured_output(RouteDecision, method="json_schema")
 
 
 def route_question(question: str) -> RouteDecision:
-    return router.invoke([("system", SYSTEM), ("human", question)])
+    return router.invoke([("system", SYSTEM), ("human", question)]) 
