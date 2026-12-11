@@ -1,0 +1,196 @@
+[
+  {
+    "id": "d1",
+    "critic": true,
+    "run": 1,
+    "answer": "No. Full refunds are only available if you request them within 14 calendar days of account activation (and under the usage limit). After the 14-day window—such as 20 days after signing up—you are no longer eligible for a refund[1][2]",
+    "trace": [
+      "route -> documents (User is asking about refund policy which is covered in internal documents)",
+      "retrieve_docs('Can I get a refund 20 days after I signed up?') -> 4 chunks, best 1.098",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> accept/none (2 claims, 0 unsupported): none"
+    ],
+    "seconds": 3.9
+  },
+  {
+    "id": "d1",
+    "critic": true,
+    "run": 2,
+    "answer": "No. Full refunds are only available if you request them within 14 calendar days of account activation (and under the usage limit). After the 14-day window—such as 20 days after signing up—you are no longer eligible for a refund[1][2]",
+    "trace": [
+      "route -> documents (User is asking about refund policy which is covered in internal documents)",
+      "retrieve_docs('Can I get a refund 20 days after I signed up?') -> 4 chunks, best 1.098",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> accept/none (3 claims, 0 unsupported): none"
+    ],
+    "seconds": 3.7
+  },
+  {
+    "id": "d2",
+    "critic": true,
+    "run": 1,
+    "answer": "A refund is issued 7–9 business days after approval, and the amount is reduced by a mandatory ₹115 payment-gateway administrative fee [1], [3].",
+    "trace": [
+      "route -> documents (The query is about refund deductions and timing, which is covered by the company's refund policy documents.)",
+      "retrieve_docs('How much is deducted from a refund and how long does it take to arrive?') -> 4 chunks, best 1.261",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> accept/none (2 claims, 0 unsupported): none"
+    ],
+    "seconds": 2.8
+  },
+  {
+    "id": "d2",
+    "critic": true,
+    "run": 2,
+    "answer": "A refund is issued minus a mandatory ₹115 payment-gateway administrative fee, and the net amount is credited back to the original payment method within 7 to 9 business days [1][3].",
+    "trace": [
+      "route -> documents (Question about refund deduction and timing, covered by internal refund policy documents)",
+      "retrieve_docs('How much is deducted from a refund and how long does it take to arrive?') -> 4 chunks, best 1.261",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> accept/none (2 claims, 0 unsupported): none"
+    ],
+    "seconds": 31.5
+  },
+  {
+    "id": "d3",
+    "critic": true,
+    "run": 1,
+    "answer": "The documents do not define a “premium tier.” The only comparable offering mentioned is the **Pro plan**, which is billed at **₹1,450 per month**[4].",
+    "trace": [
+      "route -> documents (The question asks about the premium tier cost, which is covered by the internal pricing documents)",
+      "retrieve_docs('What does the premium tier cost?') -> 4 chunks, best 1.132",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> revise/redraft (2 claims, 1 unsupported): The sources never refer to a \"premium tier\"; they only mention a \"Pro plan\" priced at ₹1,450 per month. Rewrite the answer to state the price of the Pro plan and note that a \"premium tier\" is not defined in the provided documents.",
+      "draft (attempt 2) -> 4 sources",
+      "critic -> accept/none (1 claims, 0 unsupported): none"
+    ],
+    "seconds": 38.8
+  },
+  {
+    "id": "d3",
+    "critic": true,
+    "run": 2,
+    "answer": "The premium (Pro) tier costs ₹1,450 per month[4].",
+    "trace": [
+      "route -> documents (The question asks about subscription pricing tier cost, which is covered in internal documents)",
+      "retrieve_docs('What does the premium tier cost?') -> 4 chunks, best 1.132",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> accept/none (1 claims, 0 unsupported): none"
+    ],
+    "seconds": 24.5
+  },
+  {
+    "id": "d4",
+    "critic": true,
+    "run": 1,
+    "answer": "As a new hire you accrue 22 earned-leave days per calendar year, but you may not apply for or use them until after you have completed 121 days of service [2].  \nYour first checkpoint meeting is the **Day 30 checkpoint**, when you meet with your engineering manager [1].",
+    "trace": [
+      "route -> documents (Question about employee leave days and onboarding schedule)",
+      "retrieve_docs('I'm a new hire. How many earned leave days do I get per year, and when is my first checkpoint meeting?') -> 4 chunks, best 0.955",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> revise/redraft (2 claims, 0 unsupported): Add the condition that new hires may accrue 22 earned leave days per year but cannot apply for them until after day 121 of service.",
+      "draft (attempt 2) -> 4 sources",
+      "critic -> accept/none (3 claims, 0 unsupported): none"
+    ],
+    "seconds": 35.7
+  },
+  {
+    "id": "d4",
+    "critic": true,
+    "run": 2,
+    "answer": "You accrue **22 earned-leave days per calendar year** [2]. However, as a probationary employee (first 4 months), you may not take earned leave until after your **121st day of service** [2].  \n\nYour first checkpoint meeting is the **Day 30 checkpoint**, when you meet with your engineering manager [1].",
+    "trace": [
+      "route -> documents (The user asks about earned leave days and onboarding checkpoint, which are covered by internal employee policies and onboarding guide)",
+      "retrieve_docs('I'm a new hire. How many earned leave days do I get per year, and when is my first checkpoint meeting?') -> 4 chunks, best 0.955",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> revise/redraft (2 claims, 0 unsupported): Add the condition that new hires in their probationary period cannot use earned leave until day 121, as stated in source 2.",
+      "draft (attempt 2) -> 4 sources",
+      "critic -> accept/none (3 claims, 0 unsupported): none"
+    ],
+    "seconds": 42.8
+  },
+  {
+    "id": "d5",
+    "critic": true,
+    "run": 1,
+    "answer": "The policy refers to paid parental leave—primary caregivers receive 26 weeks of paid leave and secondary caregivers receive 18 working days, to be taken within six months of a child’s birth or adoption—but it does not specifically mention maternity leave, so a separate paid maternity-leave provision cannot be confirmed from the given sources [2].",
+    "trace": [
+      "route -> documents (The question asks about paid maternity leave, which is covered by the employee leave policy documents.)",
+      "retrieve_docs('Do employees get paid maternity leave?') -> 4 chunks, best 1.057",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> revise/redraft (4 claims, 2 unsupported): Remove the unsupported claim that parental leave includes maternity leave and add the condition that the paid parental leave (26 weeks for primary caregivers and 18 days for secondary caregivers) must be utilized within 6 months of the child's birth or adoption, as stated in source 2.",
+      "draft (attempt 2) -> 4 sources",
+      "critic -> revise/redraft (5 claims, 1 unsupported): Revise the answer to reflect that the policy mentions paid parental leave (primary 26 weeks, secondary 18 days) and does not specifically reference maternity leave, so you cannot confirm paid maternity leave from the given sources.",
+      "draft (attempt 3) -> 4 sources",
+      "critic -> accept/none (3 claims, 0 unsupported): none"
+    ],
+    "seconds": 67.9
+  },
+  {
+    "id": "d5",
+    "critic": true,
+    "run": 2,
+    "answer": "The sources do not mention maternity leave specifically. They state that primary caregivers are entitled to 26 weeks of paid parental leave and secondary caregivers receive 18 working days, and that the leave must be taken within 6 months of the child’s birth or adoption[2].",
+    "trace": [
+      "route -> documents (Question about maternity leave is covered by internal employee leave policy documents)",
+      "retrieve_docs('Do employees get paid maternity leave?') -> 4 chunks, best 1.057",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> revise/redraft (4 claims, 2 unsupported): Remove the unsupported claim that parental leave includes maternity leave and note the 6‑month utilization condition; cite source 2 for the 26‑week and 18‑day entitlements.",
+      "draft (attempt 2) -> 4 sources",
+      "critic -> accept/none (3 claims, 0 unsupported): none"
+    ],
+    "seconds": 37.1
+  },
+  {
+    "id": "d6",
+    "critic": true,
+    "run": 1,
+    "answer": "The Pro plan costs ₹1,450 per month and supports up to 35 active vehicles[1].",
+    "trace": [
+      "route -> documents (User asks about subscription pricing and vehicle limits, which are covered in internal documents)",
+      "retrieve_docs('What is the price of the Pro plan and how many vehicles does it support?') -> 4 chunks, best 1.135",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> accept/none (2 claims, 0 unsupported): none"
+    ],
+    "seconds": 19.1
+  },
+  {
+    "id": "d6",
+    "critic": true,
+    "run": 2,
+    "answer": "The Pro plan costs ₹1,450 per month and supports up to 35 active vehicles. [1]",
+    "trace": [
+      "route -> documents (User asks about the Pro plan price and vehicle support limit)",
+      "retrieve_docs('What is the price of the Pro plan and how many vehicles does it support?') -> 4 chunks, best 1.135",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> accept/none (2 claims, 0 unsupported): none"
+    ],
+    "seconds": 13.0
+  },
+  {
+    "id": "d7",
+    "critic": true,
+    "run": 1,
+    "answer": "I couldn't find this in the provided sources.",
+    "trace": [
+      "route -> documents (Question about employee benefits, which are covered in internal documents)",
+      "retrieve_docs('Do employees get health, dental, or vision insurance?') -> 4 chunks, best 1.428",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> accept/none (0 claims, 0 unsupported): none"
+    ],
+    "seconds": 19.5
+  },
+  {
+    "id": "d7",
+    "critic": true,
+    "run": 2,
+    "answer": "I couldn't find this in the provided sources.",
+    "trace": [
+      "route -> documents (Question about employee benefits, which are covered in internal documents)",
+      "retrieve_docs('Do employees get health, dental, or vision insurance?') -> 4 chunks, best 1.428",
+      "draft (attempt 1) -> 4 sources",
+      "critic -> accept/none (0 claims, 0 unsupported): none"
+    ],
+    "seconds": 16.8
+  }
+]

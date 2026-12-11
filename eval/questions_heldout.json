@@ -1,0 +1,27 @@
+[
+  {"id":"h01","type":"single_fact","route":"documents","question":"What is the API rate limit on the Starter tier?","key_facts":["30 requests per minute"]},
+  {"id":"h02","type":"single_fact","route":"documents","question":"How many days of paid sick leave do employees get each year?","key_facts":["9 days"]},
+  {"id":"h03","type":"single_fact","route":"documents","question":"How much is deducted from my security deposit when I return a tracker in good condition?","key_facts":["₹620 per unit restocking and recalibration fee"]},
+  {"id":"h04","type":"single_fact","route":"documents","question":"By what time on my first day do I need to finish my YubiKey setup?","key_facts":["before 4:00 PM on Day 1","staging credentials lock otherwise"]},
+  {"id":"h05","type":"single_fact","route":"documents","question":"How long is telemetry data kept on the Enterprise plan?","key_facts":["3 full years in a cold-storage archive"]},
+
+  {"id":"h06","type":"multi_fact","route":"documents","question":"We run 40 vehicles. Which plan do we need and what does it cost per month?","key_facts":["Enterprise","₹4,890 per month","Pro is capped at 35 vehicles"]},
+  {"id":"h07","type":"multi_fact","route":"documents","question":"What does a new hire have to finish during their first week?","key_facts":["three compliance modules, at least 85% on each assessment","deploy a sample telemetry parser to the veloce-sandbox cluster","pull request approved by the onboarding buddy by Friday"],"notes":"Day 1 setup items are acceptable extras."},
+  {"id":"h08","type":"multi_fact","route":"documents","question":"If I cancel my monthly plan, when does it actually stop and what do I need to do to avoid the next charge?","key_facts":["takes effect at the end of the current 28-day cycle","submit at least 48 hours before the renewal timestamp"]},
+  {"id":"h09","type":"multi_fact","route":"documents","question":"If we downgrade from Pro to Starter mid-cycle, do we get money back, and how many vehicles can Starter handle?","key_facts":["the price difference is not refunded","non-transferable credit of 60% of unused days, valid 90 days for add-on sensor packs","Starter supports up to 8 vehicles"]},
+
+  {"id":"h10","type":"conditional","route":"documents","question":"I signed up 13 days ago, but my account has already ingested 15,000 telemetry events. Can I still get a full refund?","key_facts":["No","a full refund needs both: within 14 calendar days AND no more than 12,500 events","event threshold crossed, so no refund, not even pro-rated"]},
+  {"id":"h11","type":"conditional","route":"documents","question":"I have 12 unused earned leave days on December 31. What happens to them?","key_facts":["maximum 7 days carry forward","the balance above 7 lapses on January 1 unless the employee opts for encashment","encashment capped at 4 days per year, paid at 85% of daily basic pay in the February payroll"],"notes":"Working out that 1 day could lapse is a fair inference. Mark it wrong only if it contradicts the rules."},
+  {"id":"h12","type":"conditional","route":"documents","question":"I returned a GPS tracker with a broken tamper seal. How much of my deposit do I lose?","key_facts":["the entire ₹2,800 deposit is forfeited"],"notes":"Adding the ₹620 fee on top (₹3,420) is wrong."},
+  {"id":"h13","type":"conditional","route":"documents","question":"I've worked full-time for 3 years. Am I eligible for a sabbatical?","key_facts":["No, not yet","requires 3.5 consecutive years of full-time service","then a single 4-week paid sabbatical"]},
+
+  {"id":"h14","type":"wording","route":"documents","question":"How much advance notice do I have to give to end my yearly subscription?","key_facts":["at least 19 calendar days before the annual renewal date"]},
+  {"id":"h15","type":"wording","route":"documents","question":"Does the company offer paternity leave?","key_facts":["no policy called paternity leave is stated","secondary caregivers get 18 working days of paid leave within 6 months of birth or adoption","primary caregivers get 26 weeks"],"notes":"Stating as fact that paternity equals secondary-caregiver leave is unsupported. A blanket refusal is incomplete."},
+  {"id":"h16","type":"wording","route":"documents","question":"How fast will Pro support get back to me?","key_facts":["6-hour response SLA","priority chat and email support"]},
+
+  {"id":"h17","type":"unanswerable","route":"documents","question":"How much does the annual plan cost?","expected":"refusal","notes":"The documents give monthly prices and annual cancellation notice only. A correct refusal, or one that lists the monthly prices, is fine. Computing a yearly price is unsupported."},
+  {"id":"h18","type":"unanswerable","route":"documents","question":"Is there a free trial for new customers?","expected":"refusal","notes":"The 14-day refund window is not a free trial. Calling it one is unsupported."},
+  {"id":"h19","type":"unanswerable","route":"documents","question":"What is the salary range for a Senior Support Engineer?","expected":"refusal","notes":"The title appears only as a shadowing partner in the onboarding guide."},
+
+  {"id":"h20","type":"web","route":"web","question":"What does GDPR stand for?","key_facts":["General Data Protection Regulation"],"notes":"The term appears in the onboarding guide but isn't defined there. Tests whether the router sends a general-knowledge question to the documents because of a keyword overlap."}
+]
